@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Craft Bakery - Premium Sourdough & Pastries for CBD Professionals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2c2c2c;
+            background-color: #fafaf8;
+            line-height: 1.6;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); letter-spacing: -1px; }
+        h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+        h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+
+        p { font-size: 1rem; margin-bottom: 1rem; }
+
+        /* Colors */
+        :root {
+            --primary: #8B4513;
+            --primary-light: #D2691E;
+            --accent: #2C5F2D;
+            --accent-light: #7FBF7F;
+            --neutral-dark: #2c2c2c;
+            --neutral-light: #f0ede8;
+            --white: #ffffff;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+
+        /* Buttons */
+        button, .btn, a.btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 69, 19, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(44, 95, 45, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neutral-light);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--neutral-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #fafaf8 0%, #f0ede8 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(210, 105, 30, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--neutral-dark);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        /* Value Proposition */
+        .value-prop {
+            padding: 6rem 2rem;
+            background-color: var(--white);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, #fafaf8 0%, #f0ede8 100%);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(139, 69, 19, 0.1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Customer Journey */
+        .journey {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f0ede8 0%, #fafaf8 100%);
+        }
+
+        .journey h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .journey-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-light);
+            transform: translateX(-1px);
+        }
+
+        .journey-step {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .journey-step:nth-child(odd) .step-content {
+            margin-left: 0;
+            margin-right: calc(50% + 2rem);
+            text-align: right;
+        }
+
+        .journey-step:nth-child(even) .step-content {
+            margin-left: calc(50% + 2rem);
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .step-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background-color: var(--primary);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .step-content {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .step-content:hover {
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.12);
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 2rem;
+            background-color: var(--white);
+        }
+
+        .products h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #fafaf8 0%, #f0ede8 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--neutral-light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(139, 69, 19, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Pre-Order Section */
+        .preorder {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .preorder h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .preorder p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .preorder-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 8px;
+            color: var(--neutral-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--neutral-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--neutral-light);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .preorder-form .btn-primary {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Messaging Framework */
+        .messaging {
+            padding: 6rem 2rem;
+            background-color: var(--white);
+        }
+
+        .messaging h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .messaging-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .messaging-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, #fafaf8 0%, #f0ede8 100%);
+            border-radius: 8px;
+            border-top: 4px solid var(--accent);
+        }
+
+        .messaging-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* 90-Day Action Plan */
+        .action-plan {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f0ede8 0%, #fafaf8 100%);
+        }
+
+        .action-plan h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .phase-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid var(--neutral-light);
+            transition: all 0.3s;
+        }
+
+        .phase-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .phase-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            margin: -2rem -2rem 1.5rem -2rem;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .phase-header h3 {
+            margin: 0;
+        }
+
+        .phase-list {
+            list-style: none;
+        }
+
+        .phase-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            color: #666;
+        }
+
+        .phase-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Registration Section */
+        .registration {
+            padding: 6rem 2rem;
+            background-color: var(--white);
+        }
+
+        .registration h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .registration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .register-box {
+            background: linear-gradient(135deg, #fafaf8 0%, #f0ede8 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--neutral-light);
+        }
+
+        .register-box h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .register-box .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--neutral-light);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .register-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+            display: block;
+        }
+
+        .status-message.error {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--neutral-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background-color: var(--white);
+                border-bottom: 1px solid var(--neutral-light);
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem 2rem;
+                display: block;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .journey-timeline::before {
+                left: 0;
+            }
+
+            .journey-step:nth-child(odd) .step-content,
+            .journey-step:nth-child(even) .step-content {
+                margin-left: 3rem;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .step-dot {
+                left: 0;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Loading state */
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🥖 Artisan Craft</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#value-prop">Why Us</a></li>
+                <li><a href="#journey">How It Works</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#preorder">Pre-Order</a></li>
+                <li><a href="#register">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Premium Artisan Sourdough & Pastries for CBD Professionals</h1>
+            <p class="hero-subtitle">Exceptional quality, zero compromise. Baked fresh daily. Available for pre-order with fast pickup.</p>
+            <div class="hero-cta">
+                <a href="#preorder" class="btn btn-primary">Start Pre-Ordering</a>
+                <a href="#register" class="btn btn-secondary">Get Early Access</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop" id="value-prop">
+        <div class="container">
+            <h2>Why Choose Artisan Craft?</h2>
+            <div class="value-grid">
+                <div class="value-card fade-in delay-1">
+                    <div class="value-icon">⏰</div>
+                    <h3>Designed for Busy Professionals</h3>
+                    <p>Pre-order online, grab during your commute. No lines, no delays. Reliable timing, every time.</p>
+                </div>
+                <div class="value-card fade-in delay-2">
+                    <div class="value-icon">🌾</div>
+                    <h3>Artisan Quality, Serious Attention</h3>
+                    <p>Hand-crafted sourdough using traditional techniques. Long fermentation. Real ingredients. Taste the difference.</p>
+                </div>
+                <div class="value-card fade-in delay-3">
+                    <div class="value-icon">🏢</div>
+                    <h3>Perfect for Teams & Events</h3>
+                    <p>Bulk orders for office meetings, client events, and celebrations. Professional packaging. Custom arrangements available.</p>
+                </div>
+                <div class="value-card fade-in delay-1">
+                    <div class="value-icon">✓</div>
+                    <h3>Reliable & Consistent</h3>
+                    <p>Always in stock. Consistent quality. You can depend on us for daily orders or special occasions.</p>
+                </div>
+                <div class="value-card fade-in delay-2">
+                    <div class="value-icon">📍</div>
+                    <h3>CBD Central Location</h3>
+                    <p>Located in the heart of the business district. Fast, convenient pickup. No detours necessary.</p>
+                </div>
+                <div class="value-card fade-in delay-3">
+                    <div class="value-icon">🌱</div>
+                    <h3>Quality Ingredients Matter</h3>
+                    <p>Organic flours, local grains when available, natural starters. No shortcuts. We know what we put in.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Journey -->
+    <section class="journey" id="journey">
+        <div class="container">
+            <h2>Your Journey with Artisan Craft</h2>
+            <div class="journey-timeline">
+                <div class="journey-step fade-in">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <div class="step-number">1. Browse & Discover</div>
+                        <h3>Explore Our Menu</h3>
+                        <p>Check out our fresh sourdough, pastries, cakes, and special daily offerings. All items available for pre-order.</p>
+                    </div>
+                </div>
+                <div class="journey-step fade-in delay-1">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <div class="step-number">2. Pre-Order Online</div>
+                        <h3>Simple, Fast Process</h3>
+                        <p>Select your items, choose pickup time (same-day or next-day), and pay securely. Takes just 2 minutes.</p>
+                    </div>
+                </div>
+                <div class="journey-step fade-in delay-2">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <div class="step-number">3. Fresh Baking</div>
+                        <h3>We Bake to Order</h3>
+                        <p>Your items are baked fresh based on your pre-order. Quality control at every step. Ready when you need it.</p>
+                    </div>
+                </div>
+                <div class="journey-step fade-in delay-3">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <div class="step-number">4. Quick Pickup</div>
+                        <h3>Fast & Convenient</h3>
+                        <p>Stop by at your chosen time. Your order is packaged and ready. In and out—sometimes in under 30 seconds.</p>
+                    </div>
+                </div>
+                <div class="journey-step fade-in">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <div class="step-number">5. Enjoy & Return</div>
+                        <h3>Repeat & Refer</h3>
+                        <p>Savor premium baked goods. Become a regular. Share with colleagues. Earn referral bonuses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Our Signature Offerings</h2>
+            <div class="product-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">🥖</div>
+                    <div class="product-info">
+                        <h3>Classic Sourdough Loaf</h3>
+                        <p class="product-description">Traditional long-fermented sourdough. Crispy crust, open crumb, tangy flavor. A staple for professionals.</p>
+                        <div class="product-price">$7.50</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Pre-Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in delay-1">
+                    <div class="product-image">🥐</div>
+                    <div class="product-info">
+                        <h3>Butter Croissants</h3>
+                        <p class="product-description">Laminated to perfection. French technique. Buttery layers. Crispy exterior, tender inside. Box of 6.</p>
+                        <div class="product-price">$12.00</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Pre-Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in delay-2">
+                    <div class="product-image">🍰</div>
+                    <div class="product-info">
+                        <h3>Custom Cakes & Tortes</h3>
+                        <p class="product-description">Bespoke cakes for team celebrations, milestones, and events. Available in various flavors and sizes.</p>
+                        <div class="product-price">From $45</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Request Quote</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">🧁</div>
+                    <div class="product-info">
+                        <h3>Artisan Pastries Mix</h3>
+                        <p class="product-description">Variety pack: Danish, pain au chocolat, seasonal fruit tarts. Perfect for office sharing.</p>
+                        <div class="product-price">$18.00</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Pre-Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in delay-1">
+                    <div class="product-image">🌽</div>
+                    <div class="product-info">
+                        <h3>Specialty Breads</h3>
+                        <p class="product-description">Multigrain, seeded rye, olive & herb focaccia. Rotating daily specials. Check menu for availability.</p>
+                        <div class="product-price">$6-8</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Check Today's Menu</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in delay-2">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <h3>Corporate Platters</h3>
+                        <p class="product-description">Curated selections for your team. Custom packaging. Delivery to CBD offices available.</p>
+                        <div class="product-price">Custom pricing</div>
+                        <button class="btn btn-primary" onclick="scrollTo('#preorder')">Inquire About Orders</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Order Section -->
+    <section class="preorder" id="preorder">
+        <div class="container">
+            <h2>Pre-Order Your Favorites</h2>
+            <p>Simple, secure pre-ordering. Ready when you need it.</p>
+            <form class="preorder-form" id="preorderForm">
+                <div class="form-group">
+                    <label for="order-name">Your Name</label>
+                    <input type="text" id="order-name" name="name" required placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="order-email">Email Address</label>
+                    <input type="email" id="order-email" name="email" required placeholder="jane@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="order-company">Company</label>
+                    <input type="text" id="order-company" name="company" placeholder="Your Company">
+                </div>
+                <div class="form-group">
+                    <label for="order-items">What are you ordering?</label>
+                    <select id="order-items" name="items" required>
+                        <option value="">Select items</option>
+                        <option value="sourdough">Classic Sourdough Loaf</option>
+                        <option value="croissants">Butter Croissants</option>
+                        <option value="cake">Custom Cake</option>
+                        <option value="pastry-mix">Artisan Pastries Mix</option>
+                        <option value="specialty">Specialty Breads</option>
+                        <option value="corporate">Corporate Platter</option>
+                        <option value="mixed">Mixed Order</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="order-pickup">Preferred Pickup Time</label>
+                    <select id="order-pickup" name="pickup" required>
+                        <option value="">Select pickup</option>
+                        <option value="same-day">Same Day (by 5 PM)</option>
+                        <option value="next-day-am">Next Day (8-9 AM)</option>
+                        <option value="next-day-pm">Next Day (12-1 PM)</option>
+                        <option value="custom">Custom Time (I'll specify below)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="order-special">Special Notes or Requests</label>
+                    <textarea id="order-special" name="special" placeholder="Any special dietary needs? Quantity? Custom requests?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Pre-Order</button>
+                <div id="preorderStatus" class="status-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Messaging Framework -->
+    <section class="messaging">
+        <div class="container">
+            <h2>Our Promise to You</h2>
+            <div class="messaging-grid">
+                <div class="messaging-card fade-in">
+                    <div class="messaging-title">🎯 Quality First</div>
+                    <p><strong>Core Message:</strong> Every item that leaves our oven meets rigorous quality standards. We bake to perfection, not production. You deserve better than mass-produced bread.</p>
+                </div>
+                <div class="messaging-card fade-in delay-1">
+                    <div class="messaging-title">⚡ Convenience Engineered</div>
+                    <p><strong>Core Message:</strong> Premium doesn't have to mean complicated. Pre-order online, grab in seconds. No compromise between quality and speed.</p>
+                </div>
+                <div class="messaging-card fade-in delay-2">
+                    <div class="messaging-title">🤝 Built for Teams</div>
+                    <p><strong>Core Message:</strong> We understand corporate life. We've designed our service around your schedule, your events, your needs. Reliability is our strength.</p>
+                </div>
+                <div class="messaging-card fade-in">
+                    <div class="messaging-title">🌟 Artisan Craftsmanship</div>
+                    <p><strong>Core Message:</strong> There's a reason artisan matters. Time-honored techniques, quality ingredients, real skill. You taste the difference from first bite.</p>
+                </div>
+                <div class="messaging-card fade-in delay-1">
+                    <div class="messaging-title">🔄 Consistency You Can Count On</div>
+                    <p><strong>Core Message:</strong> Same great taste, every time. Whether you're ordering daily or for a special event, we deliver consistency and reliability.</p>
+                </div>
+                <div class="messaging-card fade-in delay-2">
+                    <div class="messaging-title">💼 Professional, Personal Touch</div>
+                    <p><strong>Core Message:</strong> Business-appropriate without being cold. We're professional, responsive, and genuinely care about your experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 90-Day Action Plan -->
+    <section class="action-plan">
+        <div class="container">
+            <h2>90-Day Launch & Growth Plan</h2>
+            <div class="phase-grid">
+                <div class="phase-card fade-in">
+                    <div class="phase-header">
+                        <h3>Phase 1: Days 1-30 | Foundation & Awareness</h3>
+                    </div>
+                    <ul class="phase-list">
+                        <li>Soft launch to early adopters (email list, social)</li>
+                        <li>Establish pre-order workflow and daily operations</li>
+                        <li>Build LinkedIn presence + targeted CBD professional outreach</li>
+                        <li>Launch Google Business profile and local SEO</li>
+                        <li>Acquire first 50 pre-order customers</li>
+                        <li>Collect testimonials and case studies</li>
+                        <li>Partner with 3-5 nearby corporate offices</li>
+                        <li>Daily social content: behind-the-scenes baking</li>
+                    </ul>
+                </div>
+                <div class="phase-card fade-in delay-1">
+                    <div class="phase-header">
+                        <h3>Phase 2: Days 31-60 | Scaling & Relationships</h3>
+                    </div>
+                    <ul class="phase-list">
+                        <li>Refine operations based on customer feedback</li>
+                        <li>Launch corporate catering packages + bulk ordering</li>
+                        <li>Cold outreach to 20+ companies in CBD</li>
+                        <li>Host in-person tasting event for corporate buyers</li>
+                        <li>Grow email list to 500+ subscribers</li>
+                        <li>Launch referral program (rewards for team orders)</li>
+                        <li>Secure 2-3 B2B corporate partnerships</li>
+                        <li>Expand product offerings based on demand</li>
+                        <li>Weekly email campaigns with ordering promotions</li>
+                    </ul>
+                </div>
+                <div class="phase-card fade-in delay-2">
+                    <div class="phase-header">
+                        <h3>Phase 3: Days 61-90 | Optimization & Authority</h3>
+                    </div>
+                    <ul class="phase-list">
+                        <li>Achieve 300+ active pre-order customers</li>
+                        <li>Establish repeating corporate accounts (weekly orders)</li>
+                        <li>Launch limited-edition seasonal items</li>
+                        <li>Create content: Sourdough guides, artisan stories</li>
+                        <li>Achieve 50+ 5-star reviews across platforms</li>
+                        <li>Run targeted paid ads (LinkedIn, Google local)</li>
+                        <li>Plan expansion to additional CBD locations</li>
+                        <li>Build media relationships (business/food media)</li>
+                        <li>Finalize Q2 growth roadmap + budget</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="register">
+        <div class="container">
+            <h2>Join Our Community</h2>
+            <div class="registration-grid">
+                <div class="register-box fade-in">
+                    <h3>📧 Get Early Access</h3>
+                    <p>Be the first to know about new products, special orders, and exclusive offers. Join our email community today.</p>
+                    <form id="registerForm" onsubmit="return handleRegister(event)">
+                        <div class="form-group">
+                            <label for="register-name">Your Name</label>
+                            <input type="text" id="register-name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" placeholder="your@email.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                        <div id="registerStatus" class="status-message"></div>
+                    </form>
+                </div>
+                <div class="register-box fade-in delay-1">
+                    <h3>🔄 Update Your Email</h3>
+                    <p>Already registered? Update your email address or manage your preferences with us.</p>
+                    <form id="updateForm" onsubmit="return handleUpdate(event)">
+                        <div class="form-group">
+                            <label for="update-old-email">Current Email</label>
+                            <input type="email" id="update-old-email" placeholder="your.current@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-new-email">New Email Address</label>
+                            <input type="email" id="update-new-email" placeholder="your.new@email.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Update Email</button>
+                        <div id="updateStatus" class="status-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Artisan Craft</h4>
+                <p>Premium hand-crafted sourdough, pastries, and cakes designed for busy CBD professionals. Quality, convenience, reliability.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#value-prop">Why Choose Us</a></li>
+                    <li><a href="#products">Our Products</a></li>
+                    <li><a href="#preorder">Pre-Order</a></li>
+                    <li><a href="#register">Join Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📍 123 Business District Ave, CBD<br>
+                📧 hello@artisancraft.com<br>
+                📞 (555) 123-4567<br>
+                ⏰ Mon-Fri: 7 AM - 6 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Artisan Craft Bakery. Handmade with love in the CBD. | <a href="#" style="color: #ccc;">Privacy Policy</a> | <a href="#" style="color: #ccc;">Terms</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Site ID from URL parameter
+        const siteId = new URLSearchParams(window.location.search).get('id') || '';
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when link clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll helper
+        function scrollTo(selector) {
+            const element = document.querySelector(selector);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Register user
+        async function registerUser(email, name) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'register',
+                        email,
+                        name,
+                        websiteId: siteId,
+                        source: window.location.href
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Registered successfully!' : (data.message || 'Registration failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        // Update user email
+        async function updateUserEmail(oldEmail, newEmail) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        oldEmail,
+                        newEmail,
+                        websiteId: siteId
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Email updated successfully!' : (data.message || 'Update failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        // Handle registration form
+        async function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const statusDiv = document.getElementById('registerStatus');
+
+            statusDiv.textContent = 'Processing...';
+            statusDiv.classList.add('success');
+            statusDiv.style.display = 'block';
+
+            const message = await registerUser(email, name);
+            if (message.includes('successfully')) {
+                statusDiv.classList.remove('error');
+                statusDiv.classList.add('success');
+                document.getElementById('registerForm').reset();
+            } else {
+                statusDiv.classList.remove('success');
+                statusDiv.classList.add('error');
+            }
+            statusDiv.textContent = message;
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+
+            return false;
+        }
+
+        // Handle update form
+        async function handleUpdate(event) {
+            event.preventDefault();
+            const oldEmail = document.getElementById('update-old-email').value;
+            const newEmail = document.getElementById('update-new-email').value;
+            const statusDiv = document.getElementById('updateStatus');
+
+            statusDiv.textContent = 'Processing...';
+            statusDiv.classList.add('success');
+            statusDiv.style.display = 'block';
+
+            const message = await updateUserEmail(oldEmail, newEmail);
+            if (message.includes('successfully')) {
+                statusDiv.classList.remove('error');
+                statusDiv.classList.add('success');
+                document.getElementById('updateForm').reset();
+            } else {
+                statusDiv.classList.remove('success');
+                statusDiv.classList.add('error');
+            }
+            statusDiv.textContent = message;
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+
+            return false;
+        }
+
+        // Pre-order form submission
+        document.getElementById('preorderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const email = document.getElementById('order-email').value;
+            const company = document.getElementById('order-company').value;
+            const items = document.getElementById('order-items').value;
+            const pickup = document.getElementById('order-pickup').value;
+            const special = document.getElementById('order-special').value;
+
+            const statusDiv = document.getElementById('preorderStatus');
+            statusDiv.textContent = 'Processing your pre-order...';
+            statusDiv.classList.add('success');
+            statusDiv.style.display = 'block';
+
+            // Register the user
+            await registerUser(email, name);
+
+            // Simulate order submission
+            setTimeout(() => {
+                statusDiv.textContent = '✓ Pre-order received! We\'ll confirm your pickup time via email shortly.';
+                statusDiv.classList.add('success');
+                document.getElementById('preorderForm').reset();
+
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 5000);
+            }, 800);
+        });
+
+        // Fade-in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+<!-- byteforce-lead-form-injected -->
+<script>
+(function () {
+  var BYTEFORCE_WEBSITE_ID   = "website-8242";
+  var BYTEFORCE_WEBSITE_NAME = "Marketing Plan - Bakery with a physical shop and online pre-";
+  var BYTEFORCE_WEBHOOK_URL  = "https://techtravelthink.app.n8n.cloud/webhook/user-register";
+
+  function findField(form, patterns) {
+    var candidates = form.querySelectorAll('input, textarea');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      var haystack = ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.type || '') + ' ' + (el.placeholder || '')).toLowerCase();
+      for (var j = 0; j < patterns.length; j++) {
+        if (haystack.indexOf(patterns[j]) !== -1) return el;
+      }
+    }
+    return null;
+  }
+
+  function showMessage(form, text, isError) {
+    var el = form.querySelector('.byteforce-form-message');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'byteforce-form-message';
+      el.style.marginTop = '12px';
+      el.style.fontSize = '14px';
+      el.style.fontFamily = 'inherit';
+      form.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.color = isError ? '#dc2626' : '#059669';
+  }
+
+  function attach(form) {
+    if (form.dataset.byteforceBound === '1') return;
+    form.dataset.byteforceBound = '1';
+
+    var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]') || form.querySelector('button');
+    var submitting = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var emailEl = findField(form, ['email']);
+      var nameEl  = findField(form, ['name']) || form.querySelector('input[type="text"]');
+      var email   = emailEl ? emailEl.value.trim() : '';
+      var name    = nameEl ? nameEl.value.trim() : '';
+
+      if (!email) {
+        showMessage(form, 'Please enter a valid email address.', true);
+        return;
+      }
+
+      submitting = true;
+      var originalText = submitBtn ? submitBtn.textContent : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      fetch(BYTEFORCE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:      'register',
+          name:        name,
+          email:       email,
+          websiteId:   BYTEFORCE_WEBSITE_ID,
+          websiteName: BYTEFORCE_WEBSITE_NAME,
+          source:      window.location.origin,
+        }),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          showMessage(form, "Thanks! We've received your submission.", false);
+          form.reset();
+        })
+        .catch(function () {
+          showMessage(form, 'Something went wrong. Please try again.', true);
+        })
+        .finally(function () {
+          submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+    });
+  }
+
+  function init() {
+    var forms = document.querySelectorAll('form');
+    for (var i = 0; i < forms.length; i++) attach(forms[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
